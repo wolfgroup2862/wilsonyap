@@ -246,6 +246,22 @@ details.imp[open] summary::after{content:"－"}
 .lvcard .ost{font-size:11px;font-family:var(--f-m);letter-spacing:.04em;color:var(--uc,var(--muted))}
 .lvcard .onm{font-size:14px;color:var(--fg);overflow-wrap:anywhere;text-align:right}
 .lvcard .onm.tbd{color:var(--muted)}
+.skyfloors{display:flex;flex-direction:column;gap:12px}
+.skyfloor{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 12px 12px}
+.skyfloor-h{display:flex;align-items:baseline;gap:10px;margin:2px 2px 8px}
+.skyfloor-h b{font-family:var(--f-d);font-weight:700;font-size:16px}
+.skyfloor-h .cnt{font:600 11px var(--f-m);letter-spacing:.03em;color:var(--muted)}
+.skyfloor-map{line-height:0}
+.skyfloor-map svg{display:block;width:100%;height:auto;max-height:200px}
+.skyfloor .scell polygon{fill:color-mix(in srgb,var(--cs,var(--line)) 22%,transparent);stroke:var(--cs,var(--line));stroke-width:2.5;transition:fill .1s}
+.skyfloor .scell:not(.off){cursor:pointer}
+.skyfloor .scell:not(.off):hover polygon{fill:color-mix(in srgb,var(--cs) 50%,transparent)}
+.skyfloor .scell.off polygon{fill:color-mix(in srgb,var(--line) 14%,transparent);stroke:var(--line);stroke-dasharray:5 4}
+.skyfloor .scell text{font:700 12px var(--f-m,monospace);fill:var(--fg);text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.skyfloor .scell.off text{fill:var(--muted)}
+.skylegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:4px 2px}
+.skylegend .lg{font:600 11px var(--f-m);color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.skylegend .lg::before{content:"";width:11px;height:11px;border-radius:3px;background:color-mix(in srgb,var(--c) 22%,transparent);border:2px solid var(--c)}
 .plans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .plans button{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:13px;font-weight:500}
 .plans button:hover{border-color:var(--a1)}
@@ -788,33 +804,36 @@ function skyUC(r){const s=CLS[r.for];return s==="sale"?"var(--a1)":s==="rent"?"v
 function skyUnitLevels(g,block,tok){const res=[],lv=g[block]||{};Object.keys(lv).forEach(l=>{const e=lv[l].find(x=>x.unit===tok);if(e)res.push({level:l,r:e.r})});
   res.sort((a,b)=>{const o=x=>x.level==="LG"?0:parseInt(x.level.slice(1),10);return o(a)-o(b)});return res}
 const skyPlanBtns='<div class="plans"><span class="mapnote">平面图：</span><button type="button" data-plan="A">Type A</button><button type="button" data-plan="B">Type B</button><button type="button" data-plan="L">Type L</button><button type="button" data-plan="site">Site plan</button></div>';
+function skyVB(items){let xs=[],ys=[];items.forEach(it=>{(it.c[2]||"").trim().split(/\s+/).forEach(pt=>{const a=pt.split(",");const x=+a[0],y=+a[1];if(isFinite(x)&&isFinite(y)){xs.push(x);ys.push(y)}})});
+  if(!xs.length)return "0 0 1500 947";const p=14,x0=Math.min(...xs)-p,y0=Math.min(...ys)-p;return x0+" "+y0+" "+(Math.max(...xs)-Math.min(...xs)+p*2)+" "+(Math.max(...ys)-Math.min(...ys)+p*2)}
 function renderSky(){
   const host=$("skyloft");if(!host)return;const g=skyData();
-  if(!skyS.unit){
-    let polys='';
-    Object.keys(SKY_CELLS).forEach(b=>{(SKY_CELLS[b]||[]).forEach(c=>{
-      polys+='<g class="scell" data-b="'+esc(b)+'" data-t="'+esc(c[0])+'"><polygon points="'+c[2]+'" style="--bc:'+SKY_BCOL[b]+'"></polygon></g>';
-    })});
-    host.innerHTML='<div class="skyplan"><img src="/crm/skyloft/siteplan.jpg" alt="Skyloft Avenue site plan"><svg viewBox="0 0 1500 947" preserveAspectRatio="xMidYMid meet">'+polys+'</svg></div>'
-      +'<p class="mapnote">Skyloft Avenue · Jalan Tempua 3 — 点一个单位格子，看它每一层（Level 1–4）的 owner。</p>'+skyPlanBtns;
-    return;
-  }
-  const {block,tok}=skyS.unit;const levels=skyUnitLevels(g,block,tok);
-  const cell=(SKY_CELLS[block]||[]).find(c=>c[0]===tok);const lab=cell?cell[1]:tok;
-  const ty=(block==="C")?"":(SKY_TYPE[tok]||""),col=SKY_BCOL[block]||"var(--a1)";
-  host.innerHTML='<div class="skyhead"><div class="bc"><button type="button" data-nav="plan">← Site plan</button><span class="sep">›</span><b style="color:'+col+'">Block '+esc(block)+'</b><span class="sep">·</span><b>Unit '+esc(lab)+'</b>'+(ty?' <span class="ty" data-plan="'+ty+'">Type '+ty+(SKY_SF[ty]?' · '+SKY_SF[ty]:'')+'</span>':'')+'</div></div>'
-    +(levels.length?'<div class="lvstack">'+levels.map(x=>{const nm=skyOwner(x.r);
-      return '<button type="button" class="lvcard" data-id="'+esc(x.r.id)+'" style="--uc:'+skyUC(x.r)+'"><span class="lvn">'+esc(skyLvLabel(x.level))+'</span><span class="ost">'+(TXT[x.r.for]||"未分类")+'</span><span class="onm'+(nm?'':' tbd')+'">'+(nm||'[待填 owner]')+'</span></button>';
-    }).join('')+'</div>':'<div class="empty"><b>这个单位还没有资料</b>汇入后就会显示每一层的 owner。</div>')+skyPlanBtns;
+  const ORDER=["L1","L2","L3","L4","LG"];
+  const present=ORDER.filter(L=>["A","B","C"].some(b=>g[b]&&g[b][L]&&g[b][L].length));
+  let floors='';
+  present.forEach(L=>{
+    const blks=["A","B","C"].filter(b=>g[b]&&g[b][L]&&g[b][L].length);
+    const items=[];blks.forEach(b=>{(SKY_CELLS[b]||[]).forEach(c=>{const arr=(g[b]&&g[b][L])||[];const e=arr.find(x=>x.unit===c[0]);items.push({b,c,r:e?e.r:null})})});
+    const filled=items.filter(it=>it.r).length;
+    const polys=items.map(it=>{const lab=it.c[1];
+      if(!it.r)return '<g class="scell off"><polygon points="'+it.c[2]+'"></polygon><text x="'+it.c[3]+'" y="'+it.c[4]+'">'+esc(lab)+'</text></g>';
+      const nm=skyOwner(it.r);
+      return '<g class="scell" data-id="'+esc(it.r.id)+'" style="--cs:'+skyUC(it.r)+'"><title>'+esc(lab)+' · '+(nm||'待填 owner')+' · '+esc(TXT[it.r.for]||"未分类")+'</title><polygon points="'+it.c[2]+'"></polygon><text x="'+it.c[3]+'" y="'+it.c[4]+'">'+esc(lab)+'</text></g>';
+    }).join('');
+    floors+='<section class="skyfloor"><div class="skyfloor-h"><b>'+esc(skyLvLabel(L))+'</b><span class="cnt">'+filled+' / '+items.length+' 单位</span></div>'
+      +'<div class="skyfloor-map"><svg viewBox="'+skyVB(items)+'" preserveAspectRatio="xMidYMid meet">'+polys+'</svg></div></section>';
+  });
+  host.innerHTML='<p class="mapnote">Skyloft Avenue · Jalan Tempua 3 — 每一层一张平面图，点任何一格直接看该单位的 owner；颜色代表状态。</p>'
+    +'<div class="skyfloors">'+floors+'</div>'
+    +'<div class="skylegend"><span class="lg" style="--c:var(--a1)">要卖</span><span class="lg" style="--c:var(--a2)">要租</span><span class="lg" style="--c:var(--warn)">已出租</span><span class="lg" style="--c:var(--bad)">已卖</span><span class="lg" style="--c:var(--muted)">自己用</span><span class="lg" style="--c:var(--line)">未分类／空</span></div>'
+    +skyPlanBtns;
 }
 function skyLightbox(w){const M={A:["/crm/skyloft/type-a.jpg","Type A · 1,539 sf"],B:["/crm/skyloft/type-b.jpg","Type B · 1,539 sf"],L:["/crm/skyloft/type-l.jpg","Type L · 1,249 sf"],site:["/crm/skyloft/siteplan.jpg","Site plan"]};const m=M[w];if(!m)return;
   const ov=document.createElement("div");ov.className="skylb";ov.innerHTML='<button class="x" type="button" aria-label="关闭">×</button><img src="'+m[0]+'" alt="'+esc(m[1])+'"><div class="cap">'+esc(m[1])+'</div>';
   ov.addEventListener("click",e=>{if(e.target===ov||e.target.classList.contains("x"))ov.remove()});document.body.appendChild(ov)}
 $("skyloft").addEventListener("click",e=>{
   const pb=e.target.closest("[data-plan]");if(pb){skyLightbox(pb.dataset.plan);return}
-  const nav=e.target.closest("[data-nav]");if(nav){skyS.unit=null;renderSky();return}
-  const cell=e.target.closest(".scell[data-b]");if(cell){skyS.unit={block:cell.getAttribute("data-b"),tok:cell.getAttribute("data-t")};renderSky();return}
-  const lc=e.target.closest(".lvcard");if(lc){openDrawer(lc.dataset.id);return}
+  const cell=e.target.closest(".scell[data-id]");if(cell){openDrawer(cell.getAttribute("data-id"));return}
 });
 function renderMap(){
   const areas=[...new Set(rows.map(r=>r.area||"[待填]"))].sort();const ms=$("mArea");const cur=ms.value;
