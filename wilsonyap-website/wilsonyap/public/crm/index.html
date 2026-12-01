@@ -769,7 +769,7 @@ $("bList").addEventListener("click",async e=>{const row=e.target.closest(".brow"
   editBuyerId=b.id;lastB={...b,types:b.types||[],areas:b.areas||[]};$("bText").value=b.text||"";$("bParsed").hidden=false;$("bParsed").innerHTML=parsedHtml(lastB,"已存");mShow=40;showT3=false;runMatch(lastB);$("mResSec").scrollIntoView({behavior:"smooth",block:"start"})});
 /* ===== Mapping ===== */
 let zoom=1,flashId=null;
-function parseUnit(r){const a=r.address||"";const m=/^(?:No\.?\s*)?([0-9]+[A-Za-z]?)\s*,\s*(.+)$/i.exec(a);return m?{no:m[1],n:parseInt(m[1]),street:m[2].trim()}:null}
+function parseUnit(r){const a=r.address||"";const m=/^(?:No\.?\s*)?([0-9]+[A-Za-z]?(?:-[0-9A-Za-z]+)?)\s*,\s*(.+)$/i.exec(a);return m?{no:m[1],n:parseInt(m[1]),street:m[2].trim()}:null}
 const CLS={Sale:"sale",Rent:"rent","Own Stay":"own",Tenanted:"ten",Sold:"sold"};const TXT={Sale:"FOR SALE",Rent:"FOR RENT","Own Stay":"OWN STAY",Tenanted:"TENANTED",Sold:"SOLD"};
 /* ===== Skyloft Avenue building navigator ===== */
 const SKY_AREA="Skyloft Avenue";
