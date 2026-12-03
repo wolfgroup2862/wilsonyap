@@ -164,7 +164,7 @@ details.imp[open] summary::after{content:"－"}
 .lg::before{content:"";width:12px;height:12px;border-radius:3px;border:1.5px solid currentColor}
 .lg.sale{color:var(--a1)}.lg.rent{color:var(--a2)}.lg.own{color:var(--muted)}.lg.none{color:var(--line)}
 .lg.sale::before{background:color-mix(in srgb,var(--a1) 25%,transparent)}.lg.rent::before{background:color-mix(in srgb,var(--a2) 25%,transparent)}.lg.own::before{background:color-mix(in srgb,var(--muted) 20%,transparent)}
-.lg.none{color:var(--muted)}.lg.ten{color:var(--warn)}.lg.ten::before{background:color-mix(in srgb,var(--warn) 22%,transparent)}.u.ten{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 18%,var(--bg))}.u.ten .ul{color:var(--warn)}.pin.ten{background:#FBBF24;border-color:#B45309}.lg.sold{color:var(--bad)}.lg.sold::before{background:color-mix(in srgb,var(--bad) 20%,transparent)}.u.sold{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--bg))}.u.sold .ul{color:var(--bad)}.pin.sold{background:#F87171;border-color:#B91C1C}.lg.call{color:#A78BFA}.lg.call::before{background:color-mix(in srgb,#A78BFA 22%,transparent)}.u.call{border-color:#A78BFA;background:color-mix(in srgb,#A78BFA 16%,var(--bg))}.u.call .ul{color:#A78BFA}.pin.call{background:#A78BFA;border-color:#6D28D9}.lg.npu{color:#38BDF8}.lg.npu::before{background:color-mix(in srgb,#38BDF8 22%,transparent)}.u.npu{border-color:#38BDF8;background:color-mix(in srgb,#38BDF8 16%,var(--bg))}.u.npu .ul{color:#38BDF8}.pin.npu{background:#38BDF8;border-color:#0369A1}.lg.lel{color:#F472B6}.lg.lel::before{background:color-mix(in srgb,#F472B6 22%,transparent)}.u.lel{border-color:#F472B6;background:color-mix(in srgb,#F472B6 16%,var(--bg))}.u.lel .ul{color:#F472B6}.pin.lel{background:#F472B6;border-color:#BE185D}.lg.ni{color:#94A3B8}.lg.ni::before{background:color-mix(in srgb,#94A3B8 22%,transparent)}.u.ni{border-color:#94A3B8;background:color-mix(in srgb,#94A3B8 16%,var(--bg))}.u.ni .ul{color:#94A3B8}.pin.ni{background:#94A3B8;border-color:#475569}
+.lg.none{color:var(--muted)}.lg.ten{color:var(--warn)}.lg.ten::before{background:color-mix(in srgb,var(--warn) 22%,transparent)}.u.ten{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 18%,var(--bg))}.u.ten .ul{color:var(--warn)}.pin.ten{background:#FBBF24;border-color:#B45309}.lg.sold{color:var(--bad)}.lg.sold::before{background:color-mix(in srgb,var(--bad) 20%,transparent)}.u.sold{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--bg))}.u.sold .ul{color:var(--bad)}.pin.sold{background:#F87171;border-color:#B91C1C}.lg.call{color:#A78BFA}.lg.call::before{background:color-mix(in srgb,#A78BFA 22%,transparent)}.u.call{border-color:#A78BFA;background:color-mix(in srgb,#A78BFA 16%,var(--bg))}.u.call .ul{color:#A78BFA}.pin.call{background:#A78BFA;border-color:#6D28D9}.lg.npu{color:#38BDF8}.lg.npu::before{background:color-mix(in srgb,#38BDF8 22%,transparent)}.u.npu{border-color:#38BDF8;background:color-mix(in srgb,#38BDF8 16%,var(--bg))}.u.npu .ul{color:#38BDF8}.pin.npu{background:#38BDF8;border-color:#0369A1}.lg.lel{color:#F472B6}.lg.lel::before{background:color-mix(in srgb,#F472B6 22%,transparent)}.u.lel{border-color:#F472B6;background:color-mix(in srgb,#F472B6 16%,var(--bg))}.u.lel .ul{color:#F472B6}.pin.lel{background:#F472B6;border-color:#BE185D}.lg.ni{color:#94A3B8}.lg.ni::before{background:color-mix(in srgb,#94A3B8 22%,transparent)}.u.ni{border-color:#94A3B8;background:color-mix(in srgb,#94A3B8 16%,var(--bg))}.u.ni .ul{color:#94A3B8}.pin.ni{background:#94A3B8;border-color:#475569}.lg.ban{color:#FB923C}.lg.ban::before{background:color-mix(in srgb,#FB923C 22%,transparent)}.u.ban{border-color:#FB923C;background:color-mix(in srgb,#FB923C 16%,var(--bg))}.u.ban .ul{color:#FB923C}.pin.ban{background:#FB923C;border-color:#C2410C}
 .zoom{display:flex;gap:6px}.zoom .btn{padding:6px 14px;font-size:18px;line-height:1}
 .plan{--z:1;display:flex;flex-direction:column;gap:18px}
 .street{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
@@ -333,6 +333,7 @@ details.imp[open] summary::after{content:"－"}
         <button type="button" class="cat" data-for="No Pick Up" aria-pressed="false"><b>No Pick Up</b><span>没接电话</span><span class="n" id="n-No Pick Up">0</span></button>
         <button type="button" class="cat" data-for="Lelong Unit" aria-pressed="false"><b>Lelong Unit</b><span>拍卖单位</span><span class="n" id="n-Lelong Unit">0</span></button>
         <button type="button" class="cat" data-for="Not Interested" aria-pressed="false"><b>Not Interested</b><span>屋主没兴趣</span><span class="n" id="n-Not Interested">0</span></button>
+        <button type="button" class="cat" data-for="Banner/Vacant" aria-pressed="false"><b>Banner/Vacant</b><span>挂 Banner / 空屋</span><span class="n" id="n-Banner/Vacant">0</span></button>
       </div>
       <div style="text-align:center;margin-top:10px"><button type="button" class="chip" id="noneChip" data-for="__none" aria-pressed="false">未分类<small id="n-none">0</small></button></div>
     </section>
@@ -364,7 +365,7 @@ details.imp[open] summary::after{content:"－"}
         <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
         <div id="impStep" hidden style="display:flex;flex-direction:column;gap:12px">
           <div class="inline"><label for="defFor">文件里没写类别的，当作</label>
-            <select class="field" id="defFor"><option value="">[待填]</option><option>Sale</option><option>Rent</option><option>Own Stay</option><option>Tenanted</option><option>Sold</option><option>Caller Report</option><option>No Pick Up</option><option>Lelong Unit</option><option>Not Interested</option></select></div>
+            <select class="field" id="defFor"><option value="">[待填]</option><option>Sale</option><option>Rent</option><option>Own Stay</option><option>Tenanted</option><option>Sold</option><option>Caller Report</option><option>No Pick Up</option><option>Lelong Unit</option><option>Not Interested</option><option>Banner/Vacant</option></select></div>
           <div class="mapnote" id="mapNote"></div>
           <div class="sumline" id="impSum"></div>
           <div class="pv"><table id="pvTable"></table></div>
@@ -384,7 +385,7 @@ details.imp[open] summary::after{content:"－"}
     <div class="maptools">
       <div class="seg"><button type="button" class="chip" id="modeReal" aria-pressed="true">真地图</button><button type="button" class="chip" id="modeGrid" aria-pressed="false">格子图</button></div>
       <select class="field" id="mArea" aria-label="地区"></select>
-      <div class="legend"><span class="lg sale">For Sale</span><span class="lg rent">For Rent</span><span class="lg own">Own Stay</span><span class="lg ten">Tenanted</span><span class="lg sold">Sold</span><span class="lg call">Caller Report</span><span class="lg npu">No Pick Up</span><span class="lg lel">Lelong Unit</span><span class="lg ni">Not Interested</span><span class="lg none">未分类</span></div>
+      <div class="legend"><span class="lg sale">For Sale</span><span class="lg rent">For Rent</span><span class="lg own">Own Stay</span><span class="lg ten">Tenanted</span><span class="lg sold">Sold</span><span class="lg call">Caller Report</span><span class="lg npu">No Pick Up</span><span class="lg lel">Lelong Unit</span><span class="lg ni">Not Interested</span><span class="lg ban">Banner/Vacant</span><span class="lg none">未分类</span></div>
       <div class="zoom" id="zoomBox"><button class="btn" type="button" id="zOut" aria-label="缩小">−</button><button class="btn" type="button" id="zIn" aria-label="放大">＋</button></div>
     </div>
     <div id="realWrap" class="realwrap">
@@ -565,7 +566,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const num=v=>{if(v==null||v==="")return null;const n=Number(String(v).replace(/[^0-9.]/g,""));return isNaN(n)||String(v).replace(/[^0-9.]/g,"")===""?null:n};
 const fmt=n=>n==null?"":n.toLocaleString("en-MY");
 const TBD='<span class="tbd">[待填]</span>';
-const LBL={Sale:"For Sale",Rent:"For Rent","Own Stay":"Own Stay",Tenanted:"Tenanted",Sold:"Sold","Caller Report":"Caller Report","No Pick Up":"No Pick Up","Lelong Unit":"Lelong Unit","Not Interested":"Not Interested",__none:"未分类"};
+const LBL={Sale:"For Sale",Rent:"For Rent","Own Stay":"Own Stay",Tenanted:"Tenanted",Sold:"Sold","Caller Report":"Caller Report","No Pick Up":"No Pick Up","Lelong Unit":"Lelong Unit","Not Interested":"Not Interested","Banner/Vacant":"Banner/Vacant",__none:"未分类"};
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2400)}
 function priceTxt(r){const p=num(r.price);if(p==null)return r.for==="Own Stay"?"":TBD;return "RM "+fmt(p)+(r.for==="Rent"?"/月":"")}
 function statusTag(s){if(!s)return"";const c=/avail|在/i.test(s)?"t-ok":/nego|offer|谈/i.test(s)?"t-warn":"t-off";return `<span class="tag ${c}">${esc(s)}</span>`}
@@ -606,7 +607,7 @@ function rowHtml(r){
     <div class="right"><div class="price">${priceTxt(r)}</div><div class="ref">${esc(r.ref||"")}</div>${statusTag(r.status)}</div></div>`;
 }
 function render(){
-  ["Sale","Rent","Own Stay","Tenanted","Sold","Caller Report","No Pick Up","Lelong Unit","Not Interested"].forEach(f=>{$("n-"+f).textContent=rows.filter(r=>r.for===f).length+" 个"});
+  ["Sale","Rent","Own Stay","Tenanted","Sold","Caller Report","No Pick Up","Lelong Unit","Not Interested","Banner/Vacant"].forEach(f=>{$("n-"+f).textContent=rows.filter(r=>r.for===f).length+" 个"});
   document.querySelectorAll(".cat").forEach(c=>c.setAttribute("aria-pressed",c.dataset.for===sel.for));
   const nNone=rows.filter(r=>!r.for).length;$("n-none").textContent=nNone;$("noneChip").hidden=!nNone;$("noneChip").setAttribute("aria-pressed",sel.for==="__none");
   const inCat=rows.filter(r=>sel.for==="__none"?!r.for:r.for===sel.for);
@@ -790,7 +791,7 @@ $("bList").addEventListener("click",async e=>{const row=e.target.closest(".brow"
 /* ===== Mapping ===== */
 let zoom=1,flashId=null;
 function parseUnit(r){const a=r.address||"";const m=/^(?:No\.?\s*)?([0-9]+[A-Za-z]?(?:-[0-9A-Za-z]+)?)\s*,\s*(.+)$/i.exec(a);return m?{no:m[1],n:parseInt(m[1]),street:m[2].trim()}:null}
-const CLS={Sale:"sale",Rent:"rent","Own Stay":"own",Tenanted:"ten",Sold:"sold","Caller Report":"call","No Pick Up":"npu","Lelong Unit":"lel","Not Interested":"ni"};const TXT={Sale:"FOR SALE",Rent:"FOR RENT","Own Stay":"OWN STAY",Tenanted:"TENANTED",Sold:"SOLD","Caller Report":"CALLER REPORT","No Pick Up":"NO PICK UP","Lelong Unit":"LELONG UNIT","Not Interested":"NOT INTERESTED"};
+const CLS={Sale:"sale",Rent:"rent","Own Stay":"own",Tenanted:"ten",Sold:"sold","Caller Report":"call","No Pick Up":"npu","Lelong Unit":"lel","Not Interested":"ni","Banner/Vacant":"ban"};const TXT={Sale:"FOR SALE",Rent:"FOR RENT","Own Stay":"OWN STAY",Tenanted:"TENANTED",Sold:"SOLD","Caller Report":"CALLER REPORT","No Pick Up":"NO PICK UP","Lelong Unit":"LELONG UNIT","Not Interested":"NOT INTERESTED","Banner/Vacant":"BANNER / VACANT"};
 /* ===== Skyloft Avenue building navigator ===== */
 const SKY_AREA="Skyloft Avenue";
 const SKY_TYPE={"01":"A","02":"B","03":"B","06":"B","07":"B","08":"B","10":"B","11":"B","12":"B","17":"B","19":"B","22":"L"};
@@ -974,7 +975,7 @@ $("results").addEventListener("click",e=>{if(e.target.closest(".call,.wa"))retur
 $("results").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("row"))openDrawer(e.target.dataset.id)});
 
 /* drawer */
-const FIELDS=[["ref","Listing ID"],["for","类别","sel",["Sale","Rent","Own Stay","Tenanted","Sold","Caller Report","No Pick Up","Lelong Unit","Not Interested"]],["area","地区"],["address","Address（门牌 / 地址）",0,0,1],["project","项目 / Taman",0,0,1],["type","类型"],["price","价钱 (RM)"],["status","状态","sel",["Available","Under negotiation","Sold","Rented","Own stay"]],["built","Built-up (sqft)"],["land","Land (sqft)"],["tenure","Tenure","sel",["Freehold","Leasehold"]],["notes","备注",0,0,1]];
+const FIELDS=[["ref","Listing ID"],["for","类别","sel",["Sale","Rent","Own Stay","Tenanted","Sold","Caller Report","No Pick Up","Lelong Unit","Not Interested","Banner/Vacant"]],["area","地区"],["address","Address（门牌 / 地址）",0,0,1],["project","项目 / Taman",0,0,1],["type","类型"],["price","价钱 (RM)"],["status","状态","sel",["Available","Under negotiation","Sold","Rented","Own stay"]],["built","Built-up (sqft)"],["land","Land (sqft)"],["tenure","Tenure","sel",["Freehold","Leasehold"]],["notes","备注",0,0,1]];
 /* ===== Owners ===== */
 const CO_RE=/\b(SDN\.?\s*BHD|BHD|BERHAD|ENTERPRISE|TRADING|PLT|INDUSTRIES|COMPANY|HOLDINGS|MANUFACTURING|ENGINEERING|CORPORATION|LIMITED|LTD)\b/i;
 function normPh(t){let d=String(t||"").replace(/\D/g,"");if(!d)return null;if(d.startsWith("60")&&d.length>=11)d="0"+d.slice(2);if(!d.startsWith("0"))d="0"+d;return d.length>=10&&d.length<=12?d:null}
@@ -1073,7 +1074,7 @@ async function save(){
 $("addBtn").onclick=()=>openDrawer(null,true);
 /* export all listings to Excel */
 const DL_ORDER=["ref","for","status","area","project","address","type","state","price","built","land","tenure","owner","nric","phone","notes","source","createdAt","updatedAt"];
-const DL_CAT=[["Sale","For Sale"],["Rent","For Rent"],["Own Stay","Own Stay"],["Tenanted","Tenanted"],["Sold","Sold"],["Caller Report","Caller Report"],["No Pick Up","No Pick Up"],["Lelong Unit","Lelong Unit"],["Not Interested","Not Interested"]];
+const DL_CAT=[["Sale","For Sale"],["Rent","For Rent"],["Own Stay","Own Stay"],["Tenanted","Tenanted"],["Sold","Sold"],["Caller Report","Caller Report"],["No Pick Up","No Pick Up"],["Lelong Unit","Lelong Unit"],["Not Interested","Not Interested"],["Banner/Vacant","Banner-Vacant"]];
 function dlFlat(rs){
   const keys=new Set();let maxO=0;
   rs.forEach(r=>{Object.keys(r).forEach(k=>{if(k!=="owners")keys.add(k)});if(Array.isArray(r.owners))maxO=Math.max(maxO,r.owners.length)});
@@ -1141,7 +1142,7 @@ let imp=null;
 function mapHeaders(hdr){const m={};const used=new Set();
   for(const [k,al] of Object.entries(ALIAS)){const i=hdr.findIndex((h,ix)=>!used.has(ix)&&al.includes(norm(h)));if(i>=0){m[k]=i;used.add(i)}}
   return {m,unused:hdr.map((h,i)=>used.has(i)||!String(h).trim()?null:i).filter(i=>i!=null)}}
-function normFor(v){const s=norm(v);if(!s)return"";if(/not\s*interest|没兴趣/.test(s))return"Not Interested";if(/lelong|auction|拍卖/.test(s))return"Lelong Unit";if(/no\s*pick\s*up|没接/.test(s))return"No Pick Up";if(/caller/.test(s))return"Caller Report";if(/\bsold\b|已卖|卖了/.test(s))return"Sold";if(/tenant|rented|已租|租客/.test(s))return"Tenanted";if(/rent|租/.test(s))return"Rent";if(/own|stay|自住/.test(s))return"Own Stay";if(/sale|sell|售|卖/.test(s))return"Sale";return""}
+function normFor(v){const s=norm(v);if(!s)return"";if(/not\s*interest|没兴趣/.test(s))return"Not Interested";if(/banner|vacant|空屋/.test(s))return"Banner/Vacant";if(/lelong|auction|拍卖/.test(s))return"Lelong Unit";if(/no\s*pick\s*up|没接/.test(s))return"No Pick Up";if(/caller/.test(s))return"Caller Report";if(/\bsold\b|已卖|卖了/.test(s))return"Sold";if(/tenant|rented|已租|租客/.test(s))return"Tenanted";if(/rent|租/.test(s))return"Rent";if(/own|stay|自住/.test(s))return"Own Stay";if(/sale|sell|售|卖/.test(s))return"Sale";return""}
 const keyOf=r=>r.ref?"id:"+norm(r.ref):(r.address||r.project)?"ad:"+norm(r.area)+"|"+norm(r.address||r.project):null;
 function buildImport(){
   const {hdr,data}=imp;const {m,unused}=mapHeaders(hdr);const def=$("defFor").value;
@@ -1259,7 +1260,7 @@ const I18N_EN=[
 ["请先把买家要求贴进大格","Paste the buyer's requirement first"],["先按「AI 帮我找 Match」","Tap \"AI Find Match\" first"],["买家已存","Buyer saved"],["存不到：","Couldn't save: "],
 ["麦克风开不了，请再试一次","Mic couldn't start, please try again"],
 ["全部 Project","All projects"],["全部类型","All types"],["全部地区","All areas"],["价钱 RM 从","Price RM from"],["例如 1.5m","e.g. 1.5m"],["例如 3m","e.g. 3m"],
-["选类别","Category"],["未分类","Uncategorised"],["屋主自住","Owner occupied"],["已有租客","Has tenant"],["已经卖了","Already sold"],["Caller 名单","Caller list"],["没接电话","Didn't answer"],["拍卖单位","Auction unit"],["屋主没兴趣","Owner not interested"],["售价","Selling price"],["租金","Rental price"],
+["选类别","Category"],["未分类","Uncategorised"],["屋主自住","Owner occupied"],["已有租客","Has tenant"],["已经卖了","Already sold"],["Caller 名单","Caller list"],["没接电话","Didn't answer"],["拍卖单位","Auction unit"],["屋主没兴趣","Owner not interested"],["挂 Banner / 空屋","Banner up / vacant"],["售价","Selling price"],["租金","Rental price"],
 ["新增一个 listing","Add a listing"],["新增 listing","Add listing"],["搜寻 listing","Search listings"],["搜寻单位","Search unit"],["Zoom 到这个单位","Zoom to this unit"],["例如 23、BK1-18-23","e.g. 23, BK1-18-23"],
 ["文件里没写类别的，当作","If the file has no category, treat as"],["确认上传","Confirm upload"],["对到的栏位：","Matched columns: "],["其他栏位放进备注：","Other columns go into notes: "],["文件内重复跳过","Duplicates in file skipped"],
 ["没类别","No category"],["没地区","No area"],["上传中","Uploading"],["已上传","Uploaded"],["读不到这个文件，请用 .xlsx 或 .csv","Can't read this file — use .xlsx or .csv"],["文件里没有资料","The file has no data"],
