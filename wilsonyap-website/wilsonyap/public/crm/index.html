@@ -259,6 +259,28 @@ details.imp[open] summary::after{content:"－"}
 .skyfloor .scell.off polygon{fill:color-mix(in srgb,var(--line) 14%,transparent);stroke:var(--line);stroke-dasharray:5 4}
 .skyfloor .scell text{font:700 12px var(--f-m,monospace);fill:var(--fg);text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:var(--panel);stroke-width:3px}
 .skyfloor .scell.off text{fill:var(--muted)}
+/* ===== Laurel Residence condo grid ===== */
+#laurel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.lrhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lrtabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px;background:var(--panel)}
+.lrtabs button{border:0;background:none;color:var(--muted);font:600 13px var(--f-b);padding:6px 16px;border-radius:999px;cursor:pointer}
+.lrtabs button[aria-pressed="true"]{background:var(--a1);color:var(--on-a)}
+.lrsum{font:600 11px var(--f-m);color:var(--muted);letter-spacing:.03em}
+.lrwrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);max-height:78vh;-webkit-overflow-scrolling:touch}
+.lrg{border-collapse:separate;border-spacing:4px;margin:0 auto}
+.lrg th{font:600 10px var(--f-m);color:var(--muted);text-align:center;white-space:nowrap;padding:3px 2px;background:var(--panel)}
+.lrg thead th{position:sticky;top:0;z-index:2;line-height:1.35}
+.lrg thead th b{display:block;font-size:12px;color:var(--fg)}
+.lrg thead th span{display:block}
+.lrg tbody th{position:sticky;left:0;z-index:1;font:700 12px var(--f-m);color:var(--fg);padding:0 6px}
+.lrg thead th:first-child{left:0;z-index:3}
+.lrg td{padding:0}
+.lrg .u{width:58px;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.lrg .u .ul{position:static;transform:none;margin:0;font-size:7px;line-height:1}
+.lrg .u .un{font-size:11px}
+.lrg .u.nodata{opacity:.3;cursor:default;border-style:dashed}
+.lrg .u.nodata:hover{transform:none}
+.lrg .lvsep td,.lrg .lvsep th{padding:0;height:2px}
 .skylegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:4px 2px}
 .skylegend .lg{font:600 11px var(--f-m);color:var(--muted);display:inline-flex;align-items:center;gap:5px}
 .skylegend .lg::before{content:"";width:11px;height:11px;border-radius:3px;background:color-mix(in srgb,var(--c) 22%,transparent);border:2px solid var(--c)}
@@ -397,6 +419,7 @@ details.imp[open] summary::after{content:"－"}
     </div>
     <div class="plan" id="plan"></div>
     <div id="skyloft" hidden></div>
+    <div id="laurel" hidden></div>
     <p class="mapnote" id="mapMiss"></p>
   </section>
 
@@ -488,10 +511,11 @@ details.imp[open] summary::after{content:"－"}
   var CRM_OWNERS = {
     "ws.wilsonyap@gmail.com": "Wilson Yap",
     "lck5143@gmail.com": "CK Law",
+    "cavenchng6786.ren@gmail.com": "Caven Ch'ng",
     "wolfgroup2862@gmail.com": "Wolf Group"
   };
   // links: /crm?u=wilson → Wilson Yap CRM, /crm?u=ck → CK Law CRM (login page shows that name)
-  var CRM_LINKS = { wilson: "Wilson Yap", ck: "CK Law", wolf: "Wolf Group" };
+  var CRM_LINKS = { wilson: "Wilson Yap", ck: "CK Law", caven: "Caven Ch'ng", wolf: "Wolf Group" };
   function setBrand(owner){
     window.CRM_OWNER = owner; window.CRM_NAME = owner + " CRM";
     document.title = window.CRM_NAME;
@@ -840,11 +864,45 @@ $("skyloft").addEventListener("click",e=>{
   const pb=e.target.closest("[data-plan]");if(pb){skyLightbox(pb.dataset.plan);return}
   const cell=e.target.closest(".scell[data-id]");if(cell){openDrawer(cell.getAttribute("data-id"));return}
 });
+/* ===== Laurel Residence condo grid (Block A / B) ===== */
+const LR_AREA="Laurel Residence";
+const LR_UNITS=["01","02","03","03A","05","06","07","08","09","10","11","12","13","13A","15"];
+const LR_TYPE=["D/D1","C","C","C","B","E","A","A","C","A","A","A","C","C","D/D1"];
+const LR_SF=[903,590,590,590,548,853,495,495,590,495,495,495,590,590,903];
+const LR_DIR={A:["N","N","N","N","N","N","W","W","S","S","S","S","S","S","S"],B:["N","N","N","N","N","N","E","E","S","S","S","S","S","S","S"]};
+const LR_FLOORS=(()=>{const f=[];for(let n=47;n>=6;n--){if([14,24,34,44].includes(n))continue;const nn=String(n).padStart(2,"0");if([13,23,33,43].includes(n))f.push(nn+"A");f.push(nn)}return f})();
+let lrBlock="A";
+function lrParse(r){const m=/^\s*([AB])\s*-\s*(\d{1,2}A?)\s*-\s*(\d{1,2}A?)(?![0-9A-Z])/i.exec(r.address||"");if(!m)return null;
+  const pad=s=>{const x=/^(\d+)(A?)$/i.exec(s);return x?x[1].padStart(2,"0")+x[2].toUpperCase():s.toUpperCase()};
+  return {block:m[1].toUpperCase(),floor:pad(m[2]),unit:pad(m[3])}}
+function renderLaurel(){
+  const host=$("laurel");if(!host)return;
+  const g={A:{},B:{}};let miss=0;
+  rows.forEach(r=>{if((r.area||"")!==LR_AREA)return;const p=lrParse(r);if(!p){miss++;return}g[p.block][p.floor+"|"+p.unit]=r});
+  const B=lrBlock,G=g[B],cnt={};let tot=0;
+  Object.values(G).forEach(r=>{tot++;const k=r.for||"";cnt[k]=(cnt[k]||0)+1});
+  const sum=[tot+" 个单位"].concat(Object.keys(TXT).filter(k=>cnt[k]).map(k=>TXT[k]+" "+cnt[k])).join(" · ");
+  const head='<tr><th>楼层</th>'+LR_UNITS.map((u,i)=>'<th><b>'+u+'</b><span>'+LR_DIR[B][i]+' · '+LR_TYPE[i]+'</span><span>'+LR_SF[i]+' sf</span></th>').join('')+'</tr>';
+  const body=LR_FLOORS.map(f=>'<tr><th>'+f+'</th>'+LR_UNITS.map(u=>{const r=G[f+"|"+u];const lab=B+"-"+f+"-"+u;
+    if(!r)return '<td><span class="u nodata" title="'+lab+' · CRM 里没有资料"><span class="un">'+u+'</span></span></td>';
+    const c=CLS[r.for]||"none";const nm=skyOwner(r);
+    return '<td><button type="button" class="u '+c+'" data-id="'+esc(r.id)+'" title="'+esc(lab)+' · '+(nm||'待填 owner')+' · '+esc(TXT[r.for]||"未分类")+'"><span class="ul">'+(TXT[r.for]||"")+'</span><span class="un">'+u+'</span></button></td>'}).join('')+'</tr>').join('');
+  host.innerHTML='<p class="mapnote">Laurel Residence · Jalan Kerinchi Kanan, Bangsar South — 横排是单位号（方向 · Type · 面积），直排是楼层。颜色和字代表状态，点格子看 owner。</p>'
+    +'<div class="lrhead"><div class="lrtabs" role="group" aria-label="Block">'+["A","B"].map(b=>'<button type="button" data-lrb="'+b+'" aria-pressed="'+(b===B)+'">Block '+b+'</button>').join('')+'</div><span class="lrsum">'+esc(sum)+'</span></div>'
+    +'<div class="lrwrap"><table class="lrg"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'
+    +(miss?'<p class="mapnote">'+miss+' 个 listing 的地址认不出 Block / 楼层 / 单位，没有放进表格。</p>':'');
+}
+$("laurel").addEventListener("click",e=>{
+  const tb=e.target.closest("[data-lrb]");if(tb){lrBlock=tb.dataset.lrb;renderLaurel();return}
+  const cell=e.target.closest("button.u[data-id]");if(cell){openDrawer(cell.getAttribute("data-id"));return}
+});
 function renderMap(){
   const areas=[...new Set(rows.map(r=>r.area||"[待填]"))].sort();const ms=$("mArea");const cur=ms.value;
   ms.innerHTML=areas.map(a=>`<option ${a===cur?"selected":""}>${esc(a)}</option>`).join("");
   const area=ms.value;
   {const seg=document.querySelector(".maptools .seg");
+   if(area===LR_AREA){$("laurel").hidden=false;$("skyloft").hidden=true;$("realWrap").hidden=true;$("plan").hidden=true;$("mapMiss").hidden=true;$("zoomBox").hidden=true;if(seg)seg.style.display="none";$("mapForm").style.display="none";renderLaurel();return}
+   $("laurel").hidden=true;
    if(area===SKY_AREA){$("skyloft").hidden=false;$("realWrap").hidden=true;$("plan").hidden=true;$("mapMiss").hidden=true;$("zoomBox").hidden=true;if(seg)seg.style.display="none";$("mapForm").style.display="none";renderSky();return}
    $("skyloft").hidden=true;if(seg)seg.style.display="";$("mapForm").style.display="";$("zoomBox").hidden=mapMode==="real";$("mapMiss").hidden=mapMode==="real";$("realWrap").hidden=mapMode!=="real";$("plan").hidden=mapMode==="real";}
   const inA=rows.filter(r=>(r.area||"[待填]")===area);
