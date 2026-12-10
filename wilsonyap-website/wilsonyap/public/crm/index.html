@@ -259,6 +259,8 @@ details.imp[open] summary::after{content:"－"}
 .skyfloor .scell.off polygon{fill:color-mix(in srgb,var(--line) 14%,transparent);stroke:var(--line);stroke-dasharray:5 4}
 .skyfloor .scell text{font:700 12px var(--f-m,monospace);fill:var(--fg);text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:var(--panel);stroke-width:3px}
 .skyfloor .scell.off text{fill:var(--muted)}
+/* ===== Caven CRM: hide No Pick Up / Lelong Unit / Banner-Vacant ===== */
+body.crm-caven .cat[data-for="No Pick Up"],body.crm-caven .cat[data-for="Lelong Unit"],body.crm-caven .cat[data-for="Banner/Vacant"],body.crm-caven .lg.npu,body.crm-caven .lg.lel,body.crm-caven .lg.ban{display:none!important}
 /* ===== Laurel Residence condo grid ===== */
 #laurel{display:flex;flex-direction:column;gap:12px;min-width:0}
 .lrhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -518,6 +520,7 @@ details.imp[open] summary::after{content:"－"}
   var CRM_LINKS = { wilson: "Wilson Yap", ck: "CK Law", caven: "Caven Ch'ng", wolf: "Wolf Group" };
   function setBrand(owner){
     window.CRM_OWNER = owner; window.CRM_NAME = owner + " CRM";
+    if(document.body) document.body.classList.toggle("crm-caven", owner === "Caven Ch'ng");
     document.title = window.CRM_NAME;
     document.querySelectorAll(".crmName").forEach(function(el){ el.textContent = window.CRM_NAME; });
   }
@@ -1096,7 +1099,7 @@ function openDrawer(id,edit){
     if(canWrite){$("editBtn").onclick=()=>openDrawer(id,true);$("delBtn").onclick=askDel}
   }else{
     $("dBody").innerHTML=FIELDS.map(([k,l,t,opts,full])=>{const v=r[k]??"";
-      const ctl=t==="sel"?`<select class="field" id="f_${k}"><option value="">[待填]</option>${opts.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>`:`<input class="field" id="f_${k}" value="${esc(v)}" ${k==="ref"?'placeholder="自动"':""}>`;
+      const ctl=t==="sel"?`<select class="field" id="f_${k}"><option value="">[待填]</option>${opts.filter(o=>!(k==="for"&&window.CRM_OWNER==="Caven Ch'ng"&&["No Pick Up","Lelong Unit","Banner/Vacant"].includes(o)&&o!==v)).map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>`:`<input class="field" id="f_${k}" value="${esc(v)}" ${k==="ref"?'placeholder="自动"':""}>`;
       return `<label class="${full?"full":""}">${l}${ctl}</label>`}).join("")+ownerEditHtml(id?ownersOf(r):[{}]);
     $("addOwner").onclick=()=>$("oEdit").insertAdjacentHTML("beforeend",oBlk());
     $("oEdit").addEventListener("click",e=>{if(e.target.classList.contains("rm"))e.target.closest(".oblk").remove()});
